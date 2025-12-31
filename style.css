@@ -1,0 +1,431 @@
+box-sizing: border-box; margin: 0; padding: 0; } body { background: #f2f2f2; display: flex; justify-content: center; font-family: Arial, Helvetica, sans-serif; } .app { width: 100%; max-width: 390px; height: 100vh; background: #ffffff; } /* RESET */ * { margin: 0; padding: 0; box-sizing: border-box; } /* BODY */ body { background: #f8efec; font-family: 'Dancing Script', cursive; } /* EKRAN */ .screen { width: 100%; max-width: 390px; height: 100vh; margin: auto; background: linear-gradient(to bottom, #fdeaea, #fff7f3); position: relative; overflow: hidden; } /* FADE IN */ .fade-in { animation: fadeIn 1.6s ease forwards; } @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } } /* BULUTLAR */ .cloud { position: absolute; width: 130%; height: 300px; background: radial-gradient(circle, rgba(255,255,255,0.8), transparent 70%); filter: blur(25px); animation: cloudMove 18s ease-in-out infinite alternate; } .cloud-1 { top: -100px; left: -20%; } .cloud-2 { top: -40px; left: -40%; animation-duration: 25s; } @keyframes cloudMove { from { transform: translateX(0); } to { transform: translateX(40px); } } /* ORTA ALAN */ .content { position: absolute; top: 28%; width: 100%; text-align: center; } /* AY */ .moon-wrapper { position: relative; display: inline-block; margin-bottom: 25px; } .moon { width: 110px; height: 110px; background: #f6cfae; border-radius: 50%; position: relative; box-shadow: 0 0 25px rgba(246, 207, 174, 0.8); animation: glow 3s ease-in-out infinite; } .moon::after { content: ""; position: absolute; width: 95px; height: 95px; background: #fdeaea; border-radius: 50%; top: 8px; left: 28px; } /* AY PARLAMA */ @keyframes glow { 0% { box-shadow: 0 0 15px rgba(246, 207, 174, 0.6); } 50% { box-shadow: 0 0 30px rgba(246, 207, 174, 1); } 100% { box-shadow: 0 0 15px rgba(246, 207, 174, 0.6); } } /* YILDIZLAR */ .star { position: absolute; color: #f3d7b6; font-size: 14px; animation: twinkle 2.5s infinite ease-in-out; } .s1 { top: 10px; right: -20px; } .s2 { top: 40px; right: -35px; animation-delay: 1s; } @keyframes twinkle { 0%,100% { opacity: 0.4; } 50% { opacity: 1; } } /* METİN */ .text { color: #9b877a; font-size: 26px; line-height: 1.5; } /* BUTON */ .button-area { position: absolute; bottom: 60px; width: 100%; display: flex; justify-content: center; } .btn { background: #e7a8a0; color: white; padding: 14px 55px; border-radius: 40px; text-decoration: none; font-size: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); transition: 0.3s; } .btn span { display: block; margin-top: 2px; } .btn:hover { transform: scale(1.06); opacity: 0.95; } /* ☁️ YUMUŞAK PAMUK BULUTLAR */ .cloud { position: absolute; width: 180px; height: 70px; background: linear-gradient( 180deg, rgba(255, 245, 245, 0.9), rgba(255, 220, 225, 0.6) ); border-radius: 100px; filter: blur(6px); opacity: 0.85; animation: cloudFloat 40s ease-in-out infinite; } /* bulut kabarcıkları */ .cloud::before, .cloud::after { content: ""; position: absolute; background: rgba(255, 240, 245, 0.9); border-radius: 50%; } .cloud::before { width: 70px; height: 70px; top: -25px; left: 25px; } .cloud::after { width: 90px; height: 90px; top: -35px; right: 25px; } /* KONUM & FARKLILIK */ .c1 { top: 80px; left: 20px; animation-duration: 38s; } .c2 { top: 140px; right: 20px; animation-duration: 44s; opacity: 0.75; } .c3 { top: 200px; left: 60px; animation-duration: 50s; opacity: 0.65; } .c4 { top: 110px; right: 80px; animation-duration: 55s; opacity: 0.6; } /* YAVAŞ HAREKET */ @keyframes cloudFloat { 0% { transform: translateX(0); } 50% { transform: translateX(60px); } 100% { transform: translateX(0); } }/* ☁️ DOĞAL PAMUK BULUTLAR */ .cloud { position: absolute; width: 200px; height: 80px; background: linear-gradient( 180deg, rgba(255, 255, 255, 0.95), rgba(245, 235, 235, 0.85) ); border-radius: 100px; filter: blur(4px); opacity: 0.9; animation: cloudFloat 45s ease-in-out infinite; pointer-events: none; } /* Bulut kabarcıkları */ .cloud::before, .cloud::after { content: ""; position: absolute; background: rgba(255, 255, 255, 0.95); border-radius: 50%; } .cloud::before { width: 80px; height: 80px; top: -30px; left: 25px; } .cloud::after { width: 100px; height: 100px; top: -40px; right: 20px; } /* Konumlar */ .c1 { top: 90px; left: 30px; animation-duration: 42s; } .c2 { top: 150px; right: 40px; animation-duration: 50s; opacity: 0.85; } .c3 { top: 210px; left: 70px; animation-duration: 55s; opacity: 0.75; } .c4 { top: 120px; right: 90px; animation-duration: 60s; opacity: 0.7; } /* Hareket */ @keyframes cloudFloat { 0% { transform: translateX(0); } 50% { transform: translateX(70px); } 100% { transform: translateX(0); } } /* EKRAN KAPSAYICI */ .screen { position: relative; overflow: hidden; } /* ☁️ BULUTLAR */ .cloud { position: absolute; width: 180px; height: 70px; background: linear-gradient( 180deg, rgba(255,255,255,0.95), rgba(245,235,235,0.85) ); border-radius: 100px; filter: blur(3px); animation: cloudMove 20s linear infinite; opacity: 0.9; z-index: 1; } /* BULUT ŞEKLİ */ .cloud::before, .cloud::after { content: ""; position: absolute; background: rgba(255,255,255,0.95); border-radius: 50%; } .cloud::before { width: 70px; height: 70px; top: -30px; left: 20px; } .cloud::after { width: 90px; height: 90px; top: -40px; right: 20px; } /* KONUM & HIZ */ .c1 { top: 80px; left: -120px; animation-duration: 25s; } .c2 { top: 140px; left: -200px; animation-duration: 35s; opacity: 0.8; } .c3 { top: 200px; left: -150px; animation-duration: 45s; opacity: 0.7; } .c4 { top: 110px; left: -250px; animation-duration: 55s; opacity: 0.6; } /* HAREKET */ @keyframes cloudMove { from { transform: translateX(0); } to { transform: translateX(700px); } } /* 🎂 PASTA */ .cake-area { position: relative; margin: 30px 0; display: flex; justify-content: center; } .cake { width: 140px; height: 100px; background: #f6d2b8; border-radius: 0 0 30px 30px; position: relative; box-shadow: 0 15px 30px rgba(246, 210, 184, 0.8); z-index: 3; } .icing { position: absolute; top: 0; width: 100%; height: 28px; background: #fff1e6; border-radius: 0 0 20px 20px; } /* 🕯️ Mumlar */ .candle { position: absolute; width: 6px; height: 38px; background: #f3b6b6; top: -38px; border-radius: 5px; } .candle.c1 { left: 40px; } .candle.c2 { left: 65px; } .candle.c3 { left: 90px; } /* 🔥 Alev */ .flame { position: absolute; top: -14px; left: -5px; width: 16px; height: 16px; background: radial-gradient(circle, #fff6c7 20%, #ffb347 60%, transparent 70%); border-radius: 50%; animation: flicker 1.2s infinite ease-in-out; } /* ALEV ANİMASYONU */ @keyframes flicker { 0% { transform: scale(1) translateY(0); opacity: 0.9; } 50% { transform: scale(1.2) translateY(-2px); opacity: 1; } 100% { transform: scale(1) translateY(0); opacity: 0.9; } } .content { position: relative; width: 100%; text-align: center; } .top-text { position: relative; top: -60px; /* ← BUNU DEĞİŞTİREREK AYARLA */ margin-bottom: 40px; font-size: 28px; color: #9a867a; } @keyframes floatText { 0% { transform: translateY(0); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0); } } .top-text { animation: floatText 4s ease-in-out infinite; } .top-text { margin-top: -20px; margin-bottom: 40px; } .bottom-text { font-size: 20px; /* yazı biraz büyüdü */ line-height: 1.6; margin-top: 40px; /* aşağı indi */ color: #7a6a60; } /* Şifre ekranı */ #passwordScreen { position: fixed; inset: 0; background: linear-gradient(#fbe8ec, #f6eef2); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 999; text-align: center; } .password-title { font-size: 28px; color: #8f6c6c; margin-bottom: 30px; } .inputs { display: flex; gap: 10px; margin-bottom: 30px; } .inputs input { width: 55px; height: 50px; border-radius: 12px; border: none; text-align: center; font-size: 20px; background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,.1); } button { background: linear-gradient(135deg,#f6c1cc,#f9d7df); border: none; padding: 14px 40px; border-radius: 40px; font-size: 18px; cursor: pointer; } .intro-title { font-size: 48px; /* DAHA BÜYÜK */ text-align: center; margin-top: -80px; /* YUKARI ALIR */ margin-bottom: 40px; color: #b88c8c; font-family: 'Dancing Script', cursive; letter-spacing: 1.5px; z-index: 10; position: relative; }/* =========================/* ?? FOTOGRAF MODAL ESTETIK */
+.heart-modal {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, rgba(0,0,0,.85), rgba(0,0,0,.95));
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.heart-modal.active {
+  display: flex;
+}
+
+/* �er�eve */
+.heart-modal img {
+  max-width: 80%;
+  max-height: 75vh;
+  padding: 14px;
+  .heart-modal {
+  background: rgba(0,0,0,.75);
+  backdrop-filter: blur(6px);
+}
+.heart-modal {
+  pointer-events: none;
+}
+
+.heart-modal.active {
+  pointer-events: auto;
+}
+
+  border-radius: 22px;
+  box-shadow:
+    0 0 40px rgba(255,182,193,.7),
+    0 0 80px rgba(255,105,180,.4);
+  animation: popIn .5s ease;
+}
+
+/* giris animasyonu */
+@keyframes popIn {
+  from { transform: scale(.7); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+
+/* kapatma */
+.heart-close {
+  position: absolute;
+  top: 25px;
+  right: 30px;
+  font-size: 34px;
+  color: #fff;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.heart-close:hover {
+  transform: scale(1.2);
+  color: #ffb6c1;
+}
+.page-hearts {
+  background: linear-gradient(
+    to bottom,
+    #7d6aa8,
+    #c6b3df
+  ) !important;
+}
+.voice-area {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.voice-btn {
+  background: linear-gradient(135deg, #e7a8a0, #f3c6c0);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-size: 18px;
+  font-family: 'Dancing Script', cursive;
+  box-shadow: 0 8px 20px rgba(0,0,0,.15);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.voice-btn:hover {
+  transform: scale(1.08);
+  opacity: .95;
+}
+/* ?? FINAL SAYFA */
+.final-page {
+  background: linear-gradient(
+    to bottom,
+    #5b4a86,
+    #7a68b0,
+    #a291d8
+  );
+  color: #f7f2ff;
+}
+
+/* i�erik */
+.final-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+}
+
+/* AY */
+.final-moon {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 42px;
+}
+
+
+.final-moon::after {
+  background: transparent;
+}
+
+.final-moon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle at 30% 30%,
+    #fff7dc 0%,
+    #f5ddb6 55%,
+    #e2c08e 75%,
+    rgba(226,192,142,0.2) 100%
+  );
+
+  box-shadow:
+    0 0 25px rgba(255,240,200,.8),
+    0 0 60px rgba(255,240,200,.4);
+}
+
+
+/* YILDIZ */
+.final-star {
+  position: absolute;
+  color: #fff1c6;
+  font-size: 14px;
+  animation: twinkle 2.5s infinite ease-in-out;
+}
+
+.final-star.s1 {
+  top: -10px;
+  right: -18px;
+}
+
+.final-star.s2 {
+  top: 35px;
+  right: -32px;
+  animation-delay: 1.2s;
+}
+
+/* METIN */
+.final-text {
+  font-size: 22px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+/* IMZA */
+.final-sign {
+  font-size: 24px;
+  margin-bottom: 35px;
+}
+
+.final-sign span {
+  font-size: 28px;
+}
+
+/* VIDEO BUTONU */
+.video-btn {
+  background: linear-gradient(135deg, #e7c6ff, #c7b3ff);
+  color: #fff;
+  border: none;
+  padding: 14px 36px;
+  border-radius: 40px;
+  font-size: 18px;
+  font-family: 'Dancing Script', cursive;
+  box-shadow: 0 10px 25px rgba(0,0,0,.25);
+  cursor: pointer;
+  transition: .3s;
+}
+
+.video-btn:hover {
+  transform: scale(1.08);
+  opacity: .95;
+}
+
+/* VIDEO MODAL */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.video-modal.active {
+  display: flex;
+}
+
+.video-modal video {
+  width: 85%;
+  max-width: 360px;
+  border-radius: 22px;
+  box-shadow: 0 0 45px rgba(255,255,255,.35);
+}
+
+.video-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 34px;
+  color: white;
+  cursor: pointer;
+}
+
+   💗 PAGE 3 – HEARTS
+   ========================= */
+
+.page-hearts {
+  background: radial-gradient(circle at top, #6d5b95, #3a2f55, #1c1733);
+  overflow: hidden;
+}
+
+/* sisli arka plan */
+.hearts-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(255,255,255,0.12), transparent 70%),
+    radial-gradient(circle at bottom, rgba(255,255,255,0.08), transparent 70%);
+  filter: blur(40px);
+}
+
+/* başlık */
+.hearts-header {
+  position: absolute;
+  top: 70px;
+  width: 100%;
+  text-align: center;
+  z-index: 5;
+}
+
+.hearts-header h2 {
+  font-size: 42px;
+  color: #f3c6d3;
+  text-shadow: 0 0 18px rgba(243,198,211,.8);
+}
+
+.hearts-header p {
+  font-size: 20px;
+  color: rgba(255,255,255,.6);
+  margin-top: 8px;
+}
+
+/* kalp alanı */
+.hearts-area {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  height: 320px;
+  z-index: 5;
+}
+
+/* kalpler */
+.love-heart {
+  position: absolute;
+  width: 60px;
+  height: 55px;
+  cursor: pointer;
+  animation: heartFloat 6s ease-in-out infinite;
+  transition: transform .3s;
+}
+
+.love-heart.big {
+  width: 90px;
+  height: 85px;
+}
+
+.love-heart:hover {
+  transform: scale(1.15);
+}
+
+.love-heart::before,
+.love-heart::after {
+  content: "";
+  position: absolute;
+  width: 30px;
+  height: 50px;
+  border: 2px solid #f2b7c9;
+  border-radius: 30px 30px 0 0;
+}
+
+.love-heart.big::before,
+.love-heart.big::after {
+  width: 45px;
+  height: 70px;
+}
+
+.love-heart::before {
+  left: 30px;
+  transform: rotate(-45deg);
+  transform-origin: 0 100%;
+}
+
+.love-heart::after {
+  left: 0;
+  transform: rotate(45deg);
+  transform-origin: 100% 100%;
+}
+
+/* konumlar */
+.h1 { top: 20px; left: 60px; }
+.h2 { top: 100px; right: 60px; }
+.h3 { top: 140px; left: 150px; }
+.h4 { bottom: 40px; left: 80px; }
+.h5 { bottom: 20px; right: 80px; }
+
+/* animasyon */
+@keyframes heartFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0); }
+}
+
+/* modal */
+.heart-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.heart-modal.active {
+  display: flex;
+}
+
+.heart-modal img {
+  max-width: 85%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.heart-close {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  font-size: 32px;
+  color: #fff;
+  cursor: pointer;
+}
+/* 🔒 ŞİFRE EKRANI HER ŞEYİN ÜSTÜNDE OLSUN */
+#passwordScreen {
+  z-index: 99999 !important;
+  pointer-events: all !important;
+}
+/* 📱 MOBİLDE SAYFALAR ALT ALTA AKSIN */
+.container {
+  display: flex;
+  flex-direction: column;
+}
+body {
+  display: block !important;
+}
+
+section.screen {
+  display: block;
+  width: 100%;
+}
+/* 🔒 BODY FLEX KAPAT – MOBİL DİKEY AKIŞ */
+body {
+  display: block !important;
+}
+
+/* 📱 TÜM EKRANLAR ALT ALTA */
+.screen {
+  width: 100%;
+  max-width: 390px;
+  height: 100vh;
+  display: block;
+}
+.app {
+  height: auto !important;
+  min-height: 100vh;
+}
+/* 📱 TÜM SCREEN’LERİ ORTALA */
+.screen {
+  margin-left: auto;
+  margin-right: auto;
+}
+/* ❌ 2. SAYFADAKİ FAZLADAN BUTONU KALDIR */
+section.screen:nth-of-type(2) .button-area {
+  display: none;
+}
+/* 📱 TÜM SAYFALARI ORTALA – ZORUNLU OVERRIDE */
+body {
+  display: block !important;
+}
+
+.app {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+.screen {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  width: 100%;

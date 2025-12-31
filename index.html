@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Love</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- 🔒 ŞİFRE EKRANI -->
+<div id="passwordScreen">
+  <p class="intro-title">Bu rüyayı sen aç</p>
+  <div class="inputs">
+    <input maxlength="2" id="d">
+    <input maxlength="2" id="m">
+    <input maxlength="4" id="y">
+  </div>
+  <button onclick="checkPassword()">💗 Seni seviyorum</button>
+</div>
+
+<!-- 🌙 ANA İÇERİK -->
+<div class="app" id="mainContent" style="display:none;">
+
+  <!-- 🌙 SAYFA 1 -->
+  <section class="screen">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="cloud c4"></div>
+
+    <div class="content">
+      <div class="moon-wrapper">
+        <div class="moon"></div>
+        <span class="star s1">✦</span>
+        <span class="star s2">✦</span>
+      </div>
+
+      <p class="text">
+        Birlikte<br>yazdığımız<br>küçük bir<br>evren.
+      </p>
+    </div>
+
+    <div class="button-area">
+      <a href="#page2" class="btn">İçeri gir ↓</a>
+    </div>
+  </section>
+
+  <!-- 🎂 SAYFA 2 -->
+  <section class="screen" id="page2">
+    <div class="content">
+      <p class="top-text">Artık doğduğun gün<br>çok önemli.</p>
+
+      <div class="cake-area">
+        <div class="cake">
+          <div class="icing"></div>
+          <div class="candle c1"><span class="flame"></span></div>
+          <div class="candle c2"><span class="flame"></span></div>
+          <div class="candle c3"><span class="flame"></span></div>
+        </div>
+      </div>
+
+      <p class="bottom-text">
+        Ben seninle olacağım.<br>Hep.
+      </p>
+<!-- 🎧 SES MESAJI -->
+<div class="voice-area">
+  <button type="button" class="voice-btn" onclick="playVoice()">🎧 Sesimi dinle</button>
+
+
+  <audio id="voiceMessage" preload="auto" playsinline>
+  <source src="voice/birthdayses.aac.aac" type="audio/aac">
+</audio>
+
+</div>
+
+      <div class="button-area">
+        <a href="#page3" class="btn">Devam et ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💗 SAYFA 3 -->
+  <section class="screen page-hearts" id="page3">
+    <div class="hearts-header">
+      <h2>Kalplere dokun.</h2>
+      <p>Her birinde bir an saklı.</p>
+    </div>
+
+    <div class="hearts-area">
+      <div class="love-heart h1" onclick="openHeart('img/photo15.jpg.jpeg')"></div>
+      <div class="love-heart h2" onclick="openHeart('img/photo17.jpg.jpeg')"></div>
+      <div class="love-heart big h3" onclick="openHeart('img/photo1.jpg.jpeg')"></div>
+      <div class="love-heart h4" onclick="openHeart('img/photo7.jpg.jpeg')"></div>
+      <div class="love-heart h5" onclick="openHeart('img/photo6.jpg.jpeg')"></div>
+    </div>
+  </section>
+	<!-- 🌙 SON SAYFA -->
+<section class="screen final-page" id="page4">
+  <div class="final-content">
+
+    <div class="final-moon">
+      <span class="final-star s1">✦</span>
+      <span class="final-star s2">✦</span>
+    </div>
+
+    <p class="final-text">
+      Bu hikâye<br>
+      tek bir güne ait değil.<br><br>
+      Ben,<br>
+      her gün<br>
+      seninleyim.
+    </p>
+
+    <p class="final-sign">
+      İyi ki doğdun<br>
+      <span>sevgilim</span>
+    </p>
+
+    <button class="video-btn" onclick="openVideo()">
+      🎬 Sana bir sürprizim var
+    </button>
+
+  </div>
+</section>
+
+<!-- 🎥 VIDEO MODAL -->
+<div class="video-modal" id="videoModal">
+  <span class="video-close" onclick="closeVideo()">×</span>
+
+  <video id="finalVideo" controls playsinline>
+    <source src="video/surpriz.mp4.mp4" type="video/mp4">
+  </video>
+</div>
+
+</div>
+
+<!-- 💗 MODAL -->
+<div class="heart-modal" id="heartModal">
+  <span class="heart-close" onclick="closeHeart()">×</span>
+  <img id="heartImg">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+function fullConfetti() {
+  const end = Date.now() + 2500;
+  (function frame() {
+    confetti({
+      particleCount: 25,
+      spread: 360,
+      startVelocity: 45,
+      origin: { x: Math.random(), y: Math.random() - 0.2 }
+    });
+    if (Date.now() < end) requestAnimationFrame(frame);
+  })();
+}
+
+function checkPassword() {
+  if (
+    d.value === "04" &&
+    m.value === "03" &&
+    y.value === "1999"
+  ) {
+    fullConfetti();
+    setTimeout(() => {
+      passwordScreen.style.display = "none";
+      mainContent.style.display = "block";
+    }, 500);
+  } else {
+    alert("Yanlış tarih 💔");
+  }
+}
+
+function openHeart(src) {
+  heartImg.src = src;
+  heartModal.classList.add("active");
+
+  // 💗 kalp fışkırması
+  confetti({
+    particleCount: 40,
+    spread: 90,
+    startVelocity: 25,
+    shapes: ["circle"],
+    colors: ["#ff4d88", "#ff99bb", "#ffc0cb"],
+    origin: { y: 0.6 }
+  });
+}
+
+
+function closeHeart() {
+  heartModal.classList.remove("active");
+}
+</script>
+<script>
+function playVoice() {
+  const audio = document.getElementById("voiceMessage");
+  const btn = document.getElementById("voiceBtn");
+
+  if (audio.paused) {
+    audio.play();
+    btn.innerText = "⏸️ Duraklat";
+  } else {
+    audio.pause();
+    btn.innerText = "▶️ Devam et";
+  }
+
+  audio.onended = () => {
+    btn.innerText = "🎧 Sesimi dinle";
+  };
+}
+</script>
+<script>
+function openVideo() {
+  document.getElementById("videoModal").classList.add("active");
+  document.getElementById("finalVideo").play();
+}
+
+function closeVideo() {
+  const video = document.getElementById("finalVideo");
+  video.pause();
+  video.currentTime = 0;
+  document.getElementById("videoModal").classList.remove("active");
+}
+</script>
+
+</body>
+</html>
